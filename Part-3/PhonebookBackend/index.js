@@ -36,14 +36,28 @@ app.get(`/info`, (request, response) => {
     response.send(content);
 });
 
-app.get(`/api/persons/:id`, (req, res) => {
-    const id = req.params.id;
-    const phone = persons.find((person) => person.id === id);
+function findPerson(id) {
+    return persons.find((person) => person.id === id);
+}
 
-    if (!phone) {
+app.get(`/api/persons/:id`, (req, res) => {
+    const person = findPerson(req.params.id);
+
+    if (!person) {
         res.status(404).end();
     } else {
-        res.send(phone);
+        res.send(person);
+    }
+});
+
+app.delete("/api/persons/:id", (req, res) => {
+    const person = findPerson(req.params.id);
+
+    if (!person) {
+        res.status(404).end();
+    } else {
+        persons = persons.filter((person) => person.id !== req.params.id);
+        res.send(`deleted user with id ${req.params.id}`);
     }
 });
 
