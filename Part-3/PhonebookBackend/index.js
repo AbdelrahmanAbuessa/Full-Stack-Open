@@ -66,8 +66,23 @@ app.use(express.json());
 
 app.post("/api/persons", (req, res) => {
     const person = { ...req.body, id: Math.floor(Math.random() * 999999999) };
-    persons.push(person);
-    res.send(`Added Person ${req.body.name}`);
+
+    const check1 = persons.find((p) => p.name === person.name);
+    const check2 = persons.find((p) => p.phone === person.phone);
+    const check3 = person.name || false;
+
+    if (!check3) {
+        res.status(400).send(`Must contain name`);
+    } else if (check1) {
+        res.status(409).send(`Person with name ${person.name} already exists`);
+    } else if (check2) {
+        res.status(409).send(
+            `Person with number ${person.phone} already exists`,
+        );
+    } else {
+        persons.push(person);
+        res.send(`Added Person ${person.name}`);
+    }
 });
 
 const PORT = 3001;
