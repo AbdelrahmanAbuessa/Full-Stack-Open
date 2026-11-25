@@ -29,6 +29,13 @@ app.get(`/api/persons`, (request, response) => {
     console.log("Sent Phone List");
 });
 
+app.get(`/info`, (request, response) => {
+    const date = new Date();
+    const content = `<h1>Phonebook has info for ${persons.length} People</h1>
+        <h1>${date}</h1>`;
+    response.send(content);
+});
+
 const PORT = 3001;
 app.listen(PORT, () => {
     console.log(`Server Running on PORT:${PORT}`);
