@@ -36,6 +36,17 @@ app.get(`/info`, (request, response) => {
     response.send(content);
 });
 
+app.get(`/api/persons/:id`, (req, res) => {
+    const id = req.params.id;
+    const phone = persons.find((person) => person.id === id);
+
+    if (!phone) {
+        res.status(404).end();
+    } else {
+        res.send(phone);
+    }
+});
+
 const PORT = 3001;
 app.listen(PORT, () => {
     console.log(`Server Running on PORT:${PORT}`);
