@@ -61,6 +61,15 @@ app.delete("/api/persons/:id", (req, res) => {
     }
 });
 
+// IMPORTANTTTTTTTTTTTTTT
+app.use(express.json());
+
+app.post("/api/persons", (req, res) => {
+    const person = { ...req.body, id: Math.floor(Math.random() * 999999999) };
+    persons.push(person);
+    res.send(`Added Person ${req.body.name}`);
+});
+
 const PORT = 3001;
 app.listen(PORT, () => {
     console.log(`Server Running on PORT:${PORT}`);
